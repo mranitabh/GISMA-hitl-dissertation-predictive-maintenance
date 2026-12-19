@@ -21,13 +21,45 @@ Type any company or product name. Drishti opens a live command centre that answe
 
 ## What's in this folder
 
-| File | What it is |
+| Path | What it is |
 |---|---|
-| `MASTER_PROMPT.md` | The full build brief: role, modules, data and compliance strategy, scoring formulas, architecture, data model, UI/UX spec, pricing, 20-week plan, acceptance criteria. Paste it into an AI coding agent or give it to an engineering team. |
-| `dashboard/index.html` | A working, self-contained UI prototype. Open it in a browser. It simulates live data for fictional brands; type any name and pick a category to regenerate. |
+| `MASTER_PROMPT.md` | The full build brief: modules, data and compliance strategy, scoring, architecture, UI/UX, pricing, 20-week plan, acceptance criteria. |
+| `PHASE_1.md` | What Phase 1 delivered, what is real and what is still simulated, and what is next. |
+| `api/` | FastAPI service: email-code and Google sign-in, multi-tenant Postgres with row-level security, brand graph and entity resolution, dashboard snapshot and live event stream. |
+| `web/` | Next.js app: sign-in, brand onboarding, brand list and the live command centre. |
+| `dashboard/index.html` | The original single-file UI prototype (no server needed). |
+| `docker-compose.yml` | Postgres + API + web in one command. |
 
-## Run the prototype
+## Run it
 
-Open `dashboard/index.html` in any modern browser. No build step or server is needed.
+With Docker:
 
-All figures in the prototype are **simulated sample data for fictional brands**. Real data comes from the connectors and pipelines described in the master prompt.
+```bash
+docker compose up --build
+```
+
+Then open http://localhost:3000. With no email server configured, the sign-in code is shown on screen.
+
+Without Docker (Postgres 16 on port 5433, Python 3.11+, Node 22):
+
+```bash
+cd api && pip install -e ".[dev]" && alembic upgrade head && uvicorn app.main:app --port 8000
+```
+
+```bash
+cd web && npm ci && npm run build && npm start
+```
+
+Tests:
+
+```bash
+cd api && pytest -q
+```
+
+```bash
+cd web && npx playwright test --trace off
+```
+
+The API tests use the database `drishti_test`, which they wipe and rebuild. The end-to-end tests expect the API on port 8000 and the web app on port 3000.
+
+All dashboard figures are **simulated sample data** until real data sources are connected (Phases 2 and 3). Every API response says so in `provenance.mode`, and the dashboard shows a "Sample data" notice.

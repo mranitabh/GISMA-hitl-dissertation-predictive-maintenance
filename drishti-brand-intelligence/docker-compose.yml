@@ -1,0 +1,37 @@
+# Local development stack: Postgres + API + web. Open http://localhost:3000
+# Sign-in codes are shown on screen (DRISHTI_DEV_ECHO_OTP) because no email server is configured.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: drishti
+      POSTGRES_PASSWORD: drishti-local-only
+      POSTGRES_DB: drishti
+    ports: ["5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U drishti"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: ./api
+    environment:
+      DRISHTI_ENV: dev
+      DRISHTI_DATABASE_URL: postgresql+psycopg://drishti:drishti-local-only@db:5432/drishti
+      DRISHTI_JWT_SECRET: local-dev-secret-change-me-0123456789
+      DRISHTI_DEV_ECHO_OTP: "true"
+      DRISHTI_WEB_BASE_URL: http://localhost:3000
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8000:8000"]
+
+  web:
+    build:
+      context: ./web
+      args: { DRISHTI_API_URL: "http://api:8000" }
+    depends_on: [api]
+    ports: ["3000:3000"]
+
+volumes:
+  pgdata:
