@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drishti brand intelligence</title>
+<meta name="claude:search" content="Drishti is a live brand and market intelligence dashboard for Indian companies. Type a company or product to see its live website pulse, marketplace and quick-commerce rankings, competitor positioning map, city-level white-space demand, leads and micro-surveys, and rupee-valued next best actions. White and ink layout with vermilion and marigold accents, like a newsroom command centre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f0eb);--mute:light-dark(#5d5d5d,#a8a5a0);
+--line:light-dark(#e6e3dd,#2c2c2b);--zone:light-dark(#f6f3ee,#1b1b1a);
+--red:light-dark(#d93a22,#ff6a4d);--gold:light-dark(#f2a100,#ffbf3c);--good:light-dark(#1d7a46,#4cc884);--bad:light-dark(#c0321c,#ff7a62);
+--band:light-dark(#d93a22,#8f2414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(30px,4.6vw,50px);letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,34px)}h3{font-size:18px;font-weight:700}
+p{margin:.4em 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{background:var(--band);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-block:12px}
+.logo{font-weight:800;font-size:24px;letter-spacing:.01em;display:flex;gap:10px;align-items:center}
+.logo svg{flex:none}
+.logo small{font-weight:500;font-size:14px;opacity:.85}
+form.q{display:flex;flex-wrap:wrap;gap:8px;flex:1;justify-content:flex-end}
+form.q input{flex:1 1 220px;min-height:44px;border:0;border-radius:8px;padding:0 14px;background:#fff;color:#141414}
+form.q select{min-height:44px;border:0;border-radius:8px;padding:0 10px;background:#fff;color:#141414}
+form.q button{min-height:44px;border:0;border-radius:8px;padding:0 18px;background:#141414;color:#fff;font-weight:700}
+.live{display:inline-flex;gap:6px;align-items:center;font-weight:700;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+nav.secs{border-bottom:1px solid var(--line);background:var(--bg)}
+nav.secs .scroll{display:flex;gap:4px;padding-block:6px}
+nav.secs a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;white-space:nowrap}
+nav.secs a:hover{background:var(--zone)}
+@media(min-width:900px){nav.secs{position:sticky;top:0;z-index:5}}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--zone)}
+.lede{color:var(--mute);max-width:70ch;margin:8px 0 22px}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:20px 0}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--bg);padding:14px 16px}
+.kpi b{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi i{font-style:normal;font-size:14px;font-weight:700}
+.up{color:var(--good)}.dn{color:var(--bad)}
+.chart{width:100%;height:240px;display:block}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.feed{list-style:none;margin:0;padding:0;max-height:430px;overflow:hidden}
+.feed li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.feed li:first-child{animation:in .5s}
+@keyframes in{from{background:color-mix(in srgb,var(--gold) 30%,transparent)}}
+.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--zone);white-space:nowrap}
+.tag.o{background:var(--red);color:#fff}.tag.l{background:var(--gold);color:#141414}
+.feed small{color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 6em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar .t{background:var(--zone);border-radius:6px;height:26px;overflow:hidden;position:relative}
+section.alt .bar .t{background:var(--bg)}
+.bar .f{height:100%;background:var(--red);border-radius:6px;transition:width .6s}
+.bar .f.g{background:var(--gold)}
+.bar .f.k{background:var(--ink)}
+.bar b{text-align:end;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;color:var(--mute);font-weight:500;font-size:14px;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}
+tr.me td{background:color-mix(in srgb,var(--gold) 18%,transparent);font-weight:700}
+.spark{width:110px;height:28px;display:block}
+.bigrank{display:flex;gap:28px;flex-wrap:wrap;align-items:end;margin:6px 0 20px}
+.bigrank b{font-size:clamp(56px,8vw,92px);line-height:.9;font-weight:800;color:var(--red)}
+.bigrank div{max-width:40ch}
+.acts{display:grid;gap:14px}
+.act{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.act .n{font-size:30px;font-weight:800;color:var(--red);line-height:1}
+.act .v{text-align:end;font-weight:800;font-size:20px;white-space:nowrap}
+.act .v small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.act p{color:var(--mute);margin:4px 0 0}
+@media(max-width:600px){.act{grid-template-columns:minmax(0,1fr)}.act .v{text-align:start}}
+.btn{min-height:44px;border-radius:8px;border:1px solid var(--ink);background:transparent;padding:0 16px;font-weight:700}
+.btn.on{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.note{font-size:13px;color:var(--mute)}
+.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+@media(max-width:900px){.howto{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.howto{grid-template-columns:minmax(0,1fr)}}
+.howto div{background:var(--bg);padding:16px}
+.howto b{display:block;color:var(--red);font-size:15px}
+details{margin-top:24px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:160px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);font-family:ui-monospace,monospace;font-size:14px}
+#mapsvg{width:100%;height:380px;display:block}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="logo">
+   <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 17C7 8 12 5 17 5s10 3 15 12c-5 9-10 12-15 12S7 26 2 17z" fill="#fff"/><circle cx="17" cy="17" r="7" fill="#f2a100"/><circle cx="17" cy="17" r="3" fill="#141414"/></svg>
+   <span>Drishti <small>brand intelligence OS</small></span>
+  </div>
+  <form class="q" id="qform">
+   <input id="qname" aria-label="Company or product" placeholder="Type any company or product, e.g. Kesar saffron face serum" autocomplete="off">
+   <select id="qcat" aria-label="Category">
+    <option value="skin">D2C skincare</option>
+    <option value="snack">Packaged snacks</option>
+    <option value="ev">Electric two-wheelers</option>
+    <option value="saas">B2B SaaS</option>
+   </select>
+   <button>Analyse</button>
+  </form>
+  <span class="live"><span class="dot"></span><span id="clock">Live</span></span>
+ </div>
+</header>
+
+<nav class="secs"><div class="wrap scroll">
+ <a href="#pulse">Live pulse</a><a href="#rank">Rankings</a><a href="#rivals">Competitors</a><a href="#market">Potential market</a><a href="#leads">Leads &amp; surveys</a><a href="#actions">Next best actions</a><a href="#how">How it works</a>
+</div></nav>
+
+<main>
+<section id="pulse"><div class="wrap">
+ <div class="hero">
+  <div>
+   <h1 id="headline">Reading the market…</h1>
+   <p class="lede" id="sub"></p>
+   <div class="kpis" id="kpis"></div>
+   <div class="card">
+    <h3>Visitors per minute, last 60 minutes</h3>
+    <svg id="traffic" class="chart" role="img" aria-label="Visitors per minute line chart"></svg>
+   </div>
+  </div>
+  <div class="card">
+   <h3>Happening right now</h3>
+   <p class="note">Orders, leads and competitor moves as they land</p>
+   <ul class="feed" id="feed"></ul>
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:28px">
+  <div><h3>Today's funnel</h3><div id="funnel"></div></div>
+  <div><h3>How India pays you today</h3><div id="pay"></div><h3 style="margin-top:18px">Where clicks come from</h3><div id="src"></div></div>
+ </div>
+ <p class="note" style="margin-top:18px">Sample data, simulated live, for a fictional brand and fictional competitors. Connect GA4, Shopify or your store and the same panels fill with your numbers.</p>
+</div></section>
+
+<section id="rank" class="alt"><div class="wrap">
+ <h2>Where you rank, channel by channel</h2>
+ <p class="lede">One Brand Rank Index blends search, marketplace and quick-commerce shelf position, refreshed every few minutes.</p>
+ <div class="bigrank"><b id="bri">–</b><div><h3 id="brih"></h3><p class="note" id="brip"></p></div></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Channel</th><th>Your rank</th><th>24h change</th><th>Last 14 days</th><th>Share of shelf</th><th>Rank #1 is</th></tr></thead><tbody id="ranks"></tbody></table></div>
+</div></section>
+
+<section id="rivals"><div class="wrap">
+ <h2 id="rivh">Competitor positions</h2>
+ <p class="lede">Price against what customers feel, from reviews and social posts in English, Hindi, Hinglish and Tamil. Bubble size is share of voice.</p>
+ <div class="grid2">
+  <div class="card"><svg id="mapsvg" role="img" aria-label="Competitor positioning map: price index against sentiment"></svg></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Brand</th><th>Price</th><th>Rating</th><th>Sentiment</th><th>Voice</th><th>Latest move</th></tr></thead><tbody id="rivt"></tbody></table></div>
+ </div>
+</div></section>
+
+<section id="market" class="alt"><div class="wrap">
+ <h2 id="mkh">Potential market</h2>
+ <p class="lede">Demand index from search, marketplace and social signals per city, against your current share. The gap is where the next rupee should go.</p>
+ <div class="grid2">
+  <div><h3>Biggest white space, by city</h3><p class="note">Red is demand, black is your share of it</p><div id="cities"></div></div>
+  <div>
+   <h3>Market size</h3><div id="tam"></div>
+   <h3 style="margin-top:22px">Demand by city tier</h3><div id="tiers"></div>
+   <h3 style="margin-top:22px">Coming demand windows</h3><div id="fest"></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="leads"><div class="wrap">
+ <h2>Leads and live surveys</h2>
+ <p class="lede">Every enquiry from WhatsApp, Instagram, Google, IndiaMART and your site, scored for intent, with a micro-survey asking browsers why they didn't buy.</p>
+ <div class="chips" id="lchips"></div>
+ <div class="grid2">
+  <div class="scroll"><table class="stack"><thead><tr><th>Lead</th><th>Source</th><th>City</th><th>Score</th><th>Waiting</th></tr></thead><tbody id="ltab"></tbody></table></div>
+  <div>
+   <h3>“What stopped you from buying today?”</h3><p class="note" id="svn"></p><div id="survey"></div>
+   <h3 style="margin-top:22px">Net promoter score</h3><div id="nps"></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="actions" class="alt"><div class="wrap">
+ <h2>Next best actions</h2>
+ <p class="lede">What to do this week, ranked by rupee impact. Each one names the signal behind it.</p>
+ <div class="acts" id="acts"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <h2>How Drishti works</h2>
+ <p class="lede">From one name typed in to a live command centre.</p>
+ <div class="howto">
+  <div><b>1. Resolve</b>The name becomes a brand graph: website, marketplace listings, social handles, SKUs and the five closest rivals.</div>
+  <div><b>2. Collect</b>Your own first-party data by official APIs, and public market data by compliant crawlers that respect robots.txt and site terms.</div>
+  <div><b>3. Understand</b>Indic-language sentiment, price and discount tracking, shelf rank, city demand and festival seasonality models.</div>
+  <div><b>4. Act</b>Ranked actions in rupees, sent to WhatsApp or Slack, with alerts when a rival moves.</div>
+ </div>
+ <details>
+  <summary>Paste your own competitor data</summary>
+  <p class="note">A JSON array; each item has name, price, rating, sentiment (0 to 100), sov (share of voice, %) and move.</p>
+  <textarea id="paste" aria-label="Competitor JSON">[{"name":"Rival One","price":649,"rating":4.1,"sentiment":62,"sov":18,"move":"Launched a combo pack"}]</textarea>
+  <p><button class="btn" id="applyp" type="button">Use this data</button> <span class="note" id="pmsg"></span></p>
+ </details>
+</div></section>
+</main>
+<footer><div class="wrap">Drishti prototype. All figures are simulated sample data for fictional brands; no real company's data is shown.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const lakh=n=>n>=1e10?'₹'+Math.round(n/1e7).toLocaleString('en-IN')+' Cr':n>=1e7?'₹'+(n/1e7).toFixed(1)+' Cr':n>=1e5?'₹'+(n/1e5).toFixed(1)+' L':inr(n);
+const num=n=>Math.round(n).toLocaleString('en-IN');
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+let R=Math.random;
+const pick=a=>a[Math.floor(R()*a.length)];
+const between=(a,b)=>a+(b-a)*R();
+
+const CATS={
+ skin:{label:'D2C skincare',lc:'D2C skincare',def:'Kesar saffron face serum',price:599,aov:780,rivals:['Glowveda','DermaRoot','Nimbu Labs','SkinSutra','Pure Haldi'],ch:['Google search','Amazon.in','Flipkart','Nykaa','Meesho','Blinkit'],tam:4.2e10,unit:'per bottle',b2b:false},
+ snack:{label:'Packaged snacks',lc:'packaged snacks',def:'Desi Crunch makhana',price:99,aov:420,rivals:['Crunchwala','Masala Mile','Chakna Co','Tiffin Box','Namkeen Nation'],ch:['Google search','Amazon.in','BigBasket','Blinkit','Zepto','Swiggy Instamart'],tam:9.6e10,unit:'per pack',b2b:false},
+ ev:{label:'Electric two-wheelers',lc:'electric two-wheelers',def:'Bijli S1 electric scooter',price:109999,aov:109999,rivals:['VoltRide','Gati Motors','Chalo EV','Raftaar','Urja Wheels'],ch:['Google search','YouTube','Flipkart','Two-wheeler portals','Dealer enquiries','Instagram'],tam:5.1e11,unit:'ex-showroom',b2b:false},
+ saas:{label:'B2B SaaS',lc:'B2B SaaS',def:'Hisaab GST billing software',price:1499,aov:17988,rivals:['LedgerLeaf','KhataCloud','BillBharo','Ganit HQ','SetuBooks'],ch:['Google search','G2','Capterra','LinkedIn','IndiaMART','Play Store'],tam:2.4e10,unit:'per month',b2b:true}
+};
+const CITIES=[['Mumbai',1],['Delhi NCR',1],['Bengaluru',1],['Hyderabad',1],['Chennai',1],['Pune',1],['Kolkata',1],['Ahmedabad',2],['Jaipur',2],['Lucknow',2],['Indore',2],['Surat',2],['Coimbatore',2],['Kochi',2],['Nagpur',2],['Bhubaneswar',2],['Patna',3],['Guwahati',3],['Ludhiana',3],['Vizag',2],['Ranchi',3],['Dehradun',3]];
+const MOVES=['Cut price 12% on Flipkart','Launched a Hindi influencer drive','Added COD in 140 pincodes','Out of stock on Blinkit in Bengaluru','New combo pack at ₹999','Running a festive coupon','Doubled Google ad spend','Got 2,300 new reviews this week','Opened a Tier-2 distributor','Launched a WhatsApp catalogue'];
+const FEST=[['Republic Day sales','late January',1.6],['Wedding season','January to February',1.4],['Valentine’s week','February',1.2],['Holi','March',1.5],['Financial year-end budgets','March',1.3]];
+const SURVEY=['Price felt high','No cash on delivery','Delivery too slow','Not enough reviews','Just browsing'];
+
+let S; // state
+function build(name,cat){
+ const C=CATS[cat];
+ R=rng(hash(name.toLowerCase()+cat));
+ const me={name,price:C.price*between(.9,1.15),rating:+between(3.9,4.5).toFixed(1),sentiment:Math.round(between(55,78)),sov:Math.round(between(9,19)),move:'You',me:1};
+ const riv=C.rivals.map(n=>({name:n,price:C.price*between(.7,1.5),rating:+between(3.6,4.6).toFixed(1),sentiment:Math.round(between(40,85)),sov:Math.round(between(6,26)),move:pick(MOVES)}));
+ const ranks=C.ch.map(ch=>{const r=Math.ceil(between(1,14));const hist=[];let x=r+Math.round(between(-4,6));for(let i=0;i<14;i++){x=Math.max(1,x+Math.round(between(-2,2)));hist.push(x)}hist[13]=r;return{ch,r,d:Math.round(between(-3,4)),hist,shelf:Math.round(between(4,22)),top:pick(C.rivals)}});
+ const cities=CITIES.map(([c,t])=>{const d=t==1?between(55,100):t==2?between(40,92):between(25,75);const sh=t==1?between(.45,.95):between(.12,.6);return{c,t,d,mine:d*sh,gap:d*(1-sh)}}).sort((a,b)=>b.gap-a.gap);
+ const visitors=[];let v=between(180,420)*(C.b2b?.25:1)*(cat=='ev'?.6:1);for(let i=0;i<60;i++){v=Math.max(20,v*between(.93,1.08));visitors.push(v)}
+ const leads=Array.from({length:14},()=>mkLead(C));
+ const survey=SURVEY.map(()=>Math.round(between(20,140)));
+ S={name,cat,C,me,riv,ranks,cities,visitors,leads,survey,lf:'All',
+  clicks:Math.round(between(9e3,26e3)*(C.b2b?.3:1)),
+  orders:Math.round(between(140,520)*(cat=='ev'?.06:C.b2b?.08:1)),
+  leadsToday:Math.round(between(60,240)),
+  nps:{p:Math.round(between(38,58)),pa:Math.round(between(22,34))},
+  pay:{UPI:between(55,68),COD:between(16,26),Cards:between(8,14),EMI:cat=='ev'?between(12,20):between(1,4)},
+  src:{'Instagram & Reels':between(20,34),'Google search':between(18,30),'Marketplaces':between(12,24),'WhatsApp':between(6,14),'YouTube':between(4,12)}};
+ if(C.b2b){S.pay={'Bank transfer':55,'UPI':25,'Cards':20};S.src={'Google search':38,'LinkedIn':24,'IndiaMART':16,'Referrals':14,'YouTube':8}}
+ R=Math.random;
+}
+function mkLead(C){
+ const src=C.b2b?pick(['Google','LinkedIn','IndiaMART','Website','WhatsApp']):pick(['WhatsApp','Instagram','Google','Website','Missed call']);
+ const n=pick(['Aarav','Diya','Kabir','Meera','Rohan','Ishita','Vikram','Ananya','Farhan','Lakshmi','Arjun','Sneha','Harpreet','Nikhil','Pooja','Tenzin']);
+ return{n:n+' '+pick(['S.','K.','R.','M.','P.','D.']),src,city:pick(CITIES)[0],score:Math.round(between(30,98)),wait:Math.round(between(1,240))};
+}
+
+function bars(el,rows,fmt,cls=''){
+ const max=Math.max(...rows.map(r=>r[1]));
+ $(el).innerHTML=rows.map(([l,v,c])=>`<div class="bar"><span>${esc(l)}</span><div class="t"><div class="f ${c||cls}" style="width:${(v/max*100).toFixed(1)}%"></div></div><b>${fmt(v)}</b></div>`).join('');
+}
+function spark(h){const w=110,hh=28,mx=Math.max(...h),mn=Math.min(...h);const pts=h.map((v,i)=>`${(i/(h.length-1)*w).toFixed(1)},${(2+(v-mn)/((mx-mn)||1)*(hh-4)).toFixed(1)}`).join(' ');return`<svg class="spark" viewBox="0 0 ${w} ${hh}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2"/></svg>`}
+
+function render(){
+ const {C,me,riv,ranks,cities}=S;
+ const bri=Math.min(99,Math.max(5,Math.round(100-ranks.reduce((a,r)=>a+r.r,0)/ranks.length*5+me.sentiment/10)));
+ const top=cities[0];
+ $('headline').textContent=`${S.name} ranks ${ordinal(Math.max(1,Math.round(ranks.reduce((a,r)=>a+r.r,0)/ranks.length)))} in ${C.lc}, and ${top.c} wants more than you sell there`;
+ $('sub').textContent=`${S.name} · ${C.label} · ${riv.length} rivals tracked across ${ranks.length} channels and ${CITIES.length} cities.`;
+ $('bri').textContent=bri;
+ $('brih').textContent=`Brand Rank Index for ${S.name}`;
+ $('brip').textContent=`Out of 100. Built from your average shelf position (${ranks.map(r=>'#'+r.r).join(', ')}) and a sentiment score of ${me.sentiment}.`;
+ $('ranks').innerHTML=ranks.map(r=>`<tr><td>${esc(r.ch)}</td><td><b>#${r.r}</b></td><td class="${r.d>0?'up':r.d<0?'dn':''}">${r.d>0?'▲ '+r.d:r.d<0?'▼ '+(-r.d):'no change'}</td><td>${spark(r.hist.map(x=>-x))}</td><td>${r.shelf}%</td><td>${esc(r.top)}</td></tr>`).join('');
+ const all=[me,...riv];
+ $('rivh').textContent=`${S.name} against ${riv.length} competitors`;
+ $('rivt').innerHTML=all.sort((a,b)=>b.sov-a.sov).map(b=>`<tr class="${b.me?'me':''}"><td>${esc(b.name)}</td><td>${inr(b.price)}</td><td>${b.rating}★</td><td>${b.sentiment}</td><td>${b.sov}%</td><td>${b.me?'—':esc(b.move)}</td></tr>`).join('');
+ drawMap();
+ $('mkh').textContent=`Where ${S.name} can grow next`;
+ bars('cities',cities.slice(0,9).flatMap(x=>[[x.c,x.d],[`your share`,x.mine,'k']]),v=>Math.round(v)+'');
+ const sam=C.tam*between(.18,.3),som=sam*between(.04,.09);
+ bars('tam',[['Total market',C.tam],['Serviceable',sam,'g'],['Obtainable in 12 months',som,'k']],lakh);
+ const tsum=t=>cities.filter(x=>x.t==t);
+ bars('tiers',[1,2,3].map(t=>[`Tier ${t}: demand`,tsum(t).reduce((a,x)=>a+x.d,0)/tsum(t).length]).flatMap((r,i)=>[r,[`Tier ${i+1}: your share`,tsum(i+1).reduce((a,x)=>a+x.mine,0)/tsum(i+1).length,'k']]),v=>Math.round(v)+'');
+ bars('fest',FEST.map(f=>[`${f[0]}, ${f[1]}`,f[2],'g']),v=>v.toFixed(1)+'× demand');
+ bars('pay',Object.entries(S.pay),v=>Math.round(v)+'%');
+ bars('src',Object.entries(S.src),v=>Math.round(v)+'%','g');
+ renderLeads();renderSurvey();renderActions();tick(true);
+}
+function ordinal(n){return n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th')}
+
+let ro;
+function drawMap(){
+ const svg=$('mapsvg');const W=svg.clientWidth||600,H=svg.clientHeight||380,p=44;
+ const all=[S.me,...S.riv];const pr=all.map(b=>b.price),mn=Math.min(...pr)*.92,mx=Math.max(...pr)*1.05;
+ const X=v=>p+(v-mn)/(mx-mn)*(W-p*1.6),Y=v=>H-p-(v-30)/(95-30)*(H-p*1.8);
+ let g=`<line x1="${p}" y1="${H-p}" x2="${W-10}" y2="${H-p}" stroke="currentColor" opacity=".3"/><line x1="${p}" y1="12" x2="${p}" y2="${H-p}" stroke="currentColor" opacity=".3"/>`;
+ g+=`<text x="${W-10}" y="${H-12}" text-anchor="end" font-size="13" fill="currentColor" opacity=".7">Higher price →</text><text x="${p+6}" y="24" font-size="13" fill="currentColor" opacity=".7">↑ Customers feel better</text>`;
+ g+=`<text x="${W-14}" y="40" text-anchor="end" font-size="13" fill="currentColor" opacity=".55">Premium and loved</text><text x="${p+8}" y="${H-p-10}" font-size="13" fill="currentColor" opacity=".55">Cheap and doubted</text>`;
+ all.sort((a,b)=>b.sov-a.sov).forEach(b=>{const x=X(b.price),y=Y(b.sentiment),r=6+b.sov*1.1;
+  g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${b.me?'var(--red)':'var(--gold)'}" fill-opacity="${b.me?.9:.55}" stroke="var(--ink)" stroke-width="${b.me?2:1}"/><text x="${x.toFixed(1)}" y="${(y-r-6).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="${b.me?800:500}" fill="currentColor">${esc(b.name.length>22?b.name.slice(0,21)+'…':b.name)}</text>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+
+function drawTraffic(){
+ const svg=$('traffic');const W=svg.clientWidth||600,H=240,p=30,v=S.visitors,mx=Math.max(...v)*1.15;
+ const X=i=>p+i/(v.length-1)*(W-p-8),Y=x=>H-22-x/mx*(H-40);
+ const pts=v.map((x,i)=>`${X(i).toFixed(1)},${Y(x).toFixed(1)}`).join(' ');
+ const last=v[v.length-1];
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<polygon points="${X(0)},${H-22} ${pts} ${X(v.length-1)},${H-22}" fill="var(--red)" opacity=".12"/><polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="2.5"/>
+ <circle cx="${X(v.length-1)}" cy="${Y(last)}" r="5" fill="var(--red)"/>
+ <text x="${p}" y="${H-4}" font-size="13" fill="currentColor" opacity=".6">60 min ago</text><text x="${W-8}" y="${H-4}" text-anchor="end" font-size="13" fill="currentColor" opacity=".6">now</text>
+ <text x="${Math.min(X(v.length-1)-8,W-8)}" y="${Y(last)-12}" text-anchor="end" font-size="14" font-weight="700" fill="currentColor">${num(last)} / min</text>`;
+}
+
+function kpis(){
+ const {C}=S;const conv=S.orders/S.clicks*100;const rev=S.orders*C.aov;
+ const k=[[num(S.visitors.at(-1)*4.2),'on site right now',S.dv],[num(S.clicks),'clicks today','+8.4%'],[num(S.orders),C.b2b?'trials started today':S.cat=='ev'?'bookings today':'orders today','+5.1%'],[conv.toFixed(2)+'%','click to order','−0.3 pts'],[lakh(rev),'revenue today','+6.7%'],[num(S.leadsToday),'leads today','+12%']];
+ $('kpis').innerHTML=k.map(([b,s,d])=>`<div class="kpi"><b>${b}</b><span>${s}</span> <i class="${String(d).startsWith('−')?'dn':'up'}">${d}</i></div>`).join('');
+ const f=[['Clicks',S.clicks],['Product views',S.clicks*.62],['Added to cart',S.clicks*.09],['Checkout',S.orders*1.7],[C.b2b?'Trial':'Paid',S.orders]];
+ bars('funnel',f,v=>num(v));
+}
+
+function feedItem(){
+ const {C}=S;const r=R();let li;
+ if(r<.5){const amt=C.aov*between(.6,1.6);const pm=pick(Object.keys(S.pay));S.orders++;li=`<span class="tag o">${C.b2b?'Trial':'Order'}</span><span>${C.b2b?'New trial':inr(amt)} · ${esc(pick(CITIES)[0])}<br><small>${esc(pm)}</small></span>`}
+ else if(r<.85){const L=mkLead(C);S.leads.unshift(L);S.leads.length=Math.min(S.leads.length,40);S.leadsToday++;li=`<span class="tag l">Lead</span><span>${esc(L.n)} · ${esc(L.city)}<br><small>${esc(L.src)}, intent score ${L.score}</small></span>`;if(R()<.4)renderLeads()}
+ else{const rv=pick(S.riv);li=`<span class="tag">Rival</span><span>${esc(rv.name)}<br><small>${esc(pick(MOVES))}</small></span>`}
+ const ul=$('feed');const el=document.createElement('li');el.innerHTML=li+`<small>${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</small>`;ul.prepend(el);while(ul.children.length>12)ul.lastChild.remove();
+}
+
+function tick(first){
+ const v=S.visitors;const nv=Math.max(20,v.at(-1)*between(.95,1.06));S.dv=(nv>=v.at(-1)?'▲ ':'▼ ')+Math.abs((nv/v.at(-1)-1)*100).toFixed(1)+'%';
+ if(!first){v.push(nv);v.shift();S.clicks+=Math.round(nv*between(.2,.5));feedItem();if(R()<.3){const s=Math.floor(R()*S.survey.length);S.survey[s]++;renderSurvey()}}
+ kpis();drawTraffic();
+ $('clock').textContent='Live · '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+
+function renderLeads(){
+ const srcs=['All',...new Set(S.leads.map(l=>l.src))];
+ $('lchips').innerHTML=srcs.map(s=>`<button class="btn ${s==S.lf?'on':''}" data-s="${esc(s)}" type="button">${esc(s)}</button>`).join('');
+ const rows=S.leads.filter(l=>S.lf=='All'||l.src==S.lf).sort((a,b)=>b.score-a.score).slice(0,10);
+ $('ltab').innerHTML=rows.map(l=>`<tr><td>${esc(l.n)}</td><td>${esc(l.src)}</td><td>${esc(l.city)}</td><td><b class="${l.score>75?'up':''}">${l.score}</b></td><td class="${l.wait>120?'dn':''}">${l.wait<60?l.wait+' min':Math.floor(l.wait/60)+' h '+l.wait%60+' min'}</td></tr>`).join('');
+}
+function renderSurvey(){
+ const t=S.survey.reduce((a,b)=>a+b,0);
+ bars('survey',SURVEY.map((s,i)=>[s,S.survey[i]/t*100]),v=>Math.round(v)+'%');
+ $('svn').textContent=`${num(t)} answers from people who left without buying`;
+ const {p,pa}=S.nps;const d=100-p-pa;
+ bars('nps',[['Promoters',p,'k'],['Passives',pa,'g'],['Detractors',d]],v=>Math.round(v)+'%');
+}
+function renderActions(){
+ const {C,cities,riv,ranks,leads,survey}=S;
+ const g=cities.slice(0,2);const cheap=[...riv].sort((a,b)=>a.price-b.price)[0];
+ const weak=[...ranks].sort((a,b)=>b.r-a.r)[0];const hot=leads.filter(l=>l.score>75).length;
+ const topS=SURVEY[survey.indexOf(Math.max(...survey))];
+ const m=C.aov*S.orders;
+ const A=[
+  [`Move ad budget into ${g[0].c} and ${g[1].c}`,`Demand there is ${(g[0].d/g[0].mine).toFixed(1)}× and ${(g[1].d/g[1].mine).toFixed(1)}× your current share. Run regional-language creatives and switch on COD for those pincodes.`,m*30*.07,'a month'],
+  [`Win back ${weak.ch}: you sit at #${weak.r}`,`${weak.top} holds #1 with ${weak.shelf+12}% share of shelf. Fix the listing title, add 3 more images and push reviews past the top-3 average.`,m*30*.04,'a month'],
+  [`Answer ${cheap.name} without a price war`,`They sell at ${inr(cheap.price)} against your ${inr(S.me.price)}. A bundle or a free sample keeps your margin; matching the price costs more.`,m*30*.025,'protected a month'],
+  [`Call ${hot} hot leads before evening`,`Leads scoring above 75 convert about 3× better when answered within the hour. Send them to WhatsApp with a ready reply.`,hot*C.aov*.28,'this week'],
+  [`Fix “${topS.toLowerCase()}”`,`It is the top reason browsers give for leaving. Fixing it is usually worth about 8% more orders.`,m*30*.08*.5,'a month'],
+  [`Book creators now for ${FEST[0][0]}`,`Demand runs ${FEST[0][2]}× normal in ${FEST[0][1]}. Creator rates rise about 40% in the final two weeks before it.`,m*30*.05,'in the window']
+ ].sort((a,b)=>b[2]-a[2]);
+ $('acts').innerHTML=A.map((a,i)=>`<div class="act"><div class="n">${i+1}</div><div><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p></div><div class="v">+${lakh(a[2])}<small>${a[3]}, estimated</small></div></div>`).join('');
+}
+
+$('qform').addEventListener('submit',e=>{e.preventDefault();const n=$('qname').value.trim()||CATS[$('qcat').value].def;build(n,$('qcat').value);$('feed').innerHTML='';render()});
+$('qcat').addEventListener('change',()=>{const n=$('qname').value.trim()||CATS[$('qcat').value].def;build(n,$('qcat').value);$('feed').innerHTML='';render()});
+$('lchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.lf=b.dataset.s;renderLeads()});
+$('applyp').addEventListener('click',()=>{
+ try{const a=JSON.parse($('paste').value);if(!Array.isArray(a)||!a.length)throw 0;
+  S.riv=a.slice(0,10).map(x=>({name:String(x.name||'Unnamed'),price:+x.price||S.C.price,rating:+x.rating||4,sentiment:Math.max(0,Math.min(100,+x.sentiment||50)),sov:Math.max(1,Math.min(60,+x.sov||10)),move:String(x.move||'')}));
+  render();$('pmsg').textContent=`Loaded ${S.riv.length} competitors.`}
+ catch{ $('pmsg').textContent='That is not a JSON array of competitors.'}
+});
+ro=new ResizeObserver(()=>{if(S){drawMap();drawTraffic()}});ro.observe($('mapsvg'));ro.observe($('traffic'));
+
+build(CATS.skin.def,'skin');render();
+for(let i=0;i<6;i++)feedItem();
+setInterval(()=>tick(false),2000);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
